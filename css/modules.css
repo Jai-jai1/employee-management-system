@@ -1,0 +1,225 @@
+/* Additional PeopleOS modules: attendance, leave, tasks, payroll, and more. */
+.stats-grid-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stat-text {
+    font-size: 25px !important;
+    letter-spacing: -0.7px;
+}
+
+.page-tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.notice-banner {
+    padding: 16px 20px;
+    margin-bottom: 22px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.notice-banner strong {
+    color: var(--text);
+}
+
+.empty-row {
+    text-align: center;
+    padding: 48px 20px !important;
+    color: var(--muted);
+}
+
+.kanban-board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+.kanban-column {
+    min-height: 380px;
+    padding: 16px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.kanban-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.kanban-title h2 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.task-card,
+.announcement-card {
+    padding: 20px;
+    margin-bottom: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.task-card h3 {
+    margin: 14px 0 8px;
+    font-size: 14px;
+}
+
+.task-card p,
+.announcement-card p {
+    color: var(--muted);
+    line-height: 1.65;
+}
+
+.task-meta,
+.announcement-header,
+.announcement-author {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.task-meta {
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.tag {
+    display: inline-flex;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.tag-blue { background: #e8edff; color: #4a61c9; }
+.tag-green { background: #e4f7ec; color: #278355; }
+.tag-purple { background: #f0eaff; color: #7756b5; }
+.tag-orange { background: #fff1e4; color: #a96827; }
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.announcement-card {
+    margin: 0;
+    padding: 25px;
+}
+
+.announcement-card h2 {
+    margin: 24px 0 10px;
+    font-size: 19px;
+}
+
+.announcement-author {
+    justify-content: flex-start;
+    margin-top: 24px;
+}
+
+.chart-placeholder {
+    padding: 24px;
+}
+
+.chart-bars {
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+    gap: 14px;
+    height: 245px;
+    border-bottom: 1px solid var(--border);
+}
+
+.chart-bars > div {
+    position: relative;
+    width: 19%;
+    height: var(--bar-height);
+    background: var(--accent);
+    border-radius: 8px 8px 0 0;
+}
+
+.chart-bars span {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.chart-placeholder {
+    padding-bottom: 56px;
+}
+
+.report-links {
+    padding: 0 20px 20px;
+}
+
+.report-link {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 18px 5px;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+}
+
+.report-link:hover {
+    color: var(--accent);
+}
+
+.form-field textarea {
+    width: 100%;
+    resize: vertical;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+@media (max-width: 1100px) {
+    .kanban-board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .stats-grid-three,
+    .kanban-board,
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-tools {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .page-tools > .button {
+        align-self: flex-start;
+    }
+}
