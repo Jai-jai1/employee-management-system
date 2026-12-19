@@ -22,7 +22,7 @@
         </div>
 
         <!-- Registration Fields -->
-        <form class="registration-input" id="registration-form">
+        <form class="registration-input" id="registration-form" novalidate>
 
             <!-- Employee Name -->
             <div class="employee-name-container">
@@ -31,25 +31,43 @@
 
                 <div class="name-input-container">
 
-                    <input
-                        type="text"
-                        id="first-name"
-                        name="firstName"
-                        placeholder="First Name"
-                        aria-label="First Name"
-                        autocomplete="given-name"
-                        required
-                    >
+                    <div class="input-group">
+                        <input
+                            type="text"
+                            id="first-name"
+                            name="firstName"
+                            placeholder="First Name"
+                            aria-label="First Name"
+                            aria-describedby="first-name-error"
+                            autocomplete="given-name"
+                            required
+                        >
 
-                    <input
-                        type="text"
-                        id="last-name"
-                        name="lastName"
-                        placeholder="Last Name"
-                        aria-label="Last Name"
-                        autocomplete="family-name"
-                        required
-                    >
+                        <p
+                            class="input-error"
+                            id="first-name-error"
+                            aria-live="polite"
+                        ></p>
+                    </div>
+
+                    <div class="input-group">
+                        <input
+                            type="text"
+                            id="last-name"
+                            name="lastName"
+                            placeholder="Last Name"
+                            aria-label="Last Name"
+                            aria-describedby="last-name-error"
+                            autocomplete="family-name"
+                            required
+                        >
+
+                        <p
+                            class="input-error"
+                            id="last-name-error"
+                            aria-live="polite"
+                        ></p>
+                    </div>
 
                 </div>
 
@@ -60,15 +78,24 @@
 
                 <h2 class="input-section-title">Email Address</h2>
 
-                <input
-                    type="email"
-                    id="employee-email"
-                    name="email"
-                    placeholder="Enter your email address"
-                    aria-label="Email Address"
-                    autocomplete="email"
-                    required
-                >
+                <div class="input-group">
+                    <input
+                        type="email"
+                        id="employee-email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        aria-label="Email Address"
+                        aria-describedby="employee-email-error"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <p
+                        class="input-error"
+                        id="employee-email-error"
+                        aria-live="polite"
+                    ></p>
+                </div>
 
             </div>
 
@@ -79,29 +106,55 @@
 
                 <div class="password-input-container">
 
-                    <input
-                        type="password"
-                        id="employee-password"
-                        name="password"
-                        placeholder="Create Password"
-                        aria-label="Create Password"
-                        autocomplete="new-password"
-                        required
-                    >
+                    <div class="input-group">
+                        <input
+                            type="password"
+                            id="employee-password"
+                            name="password"
+                            placeholder="Create Password"
+                            aria-label="Create Password"
+                            aria-describedby="employee-password-error"
+                            autocomplete="new-password"
+                            required
+                        >
 
-                    <input
-                        type="password"
-                        id="confirm-password"
-                        name="confirmPassword"
-                        placeholder="Confirm Password"
-                        aria-label="Confirm Password"
-                        autocomplete="new-password"
-                        required
-                    >
+                        <p
+                            class="input-error"
+                            id="employee-password-error"
+                            aria-live="polite"
+                        ></p>
+                    </div>
+
+                    <div class="input-group">
+                        <input
+                            type="password"
+                            id="confirm-password"
+                            name="confirmPassword"
+                            placeholder="Confirm Password"
+                            aria-label="Confirm Password"
+                            aria-describedby="confirm-password-error"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <p
+                            class="input-error"
+                            id="confirm-password-error"
+                            aria-live="polite"
+                        ></p>
+                    </div>
 
                 </div>
 
             </div>
+
+            <!-- Form-Level Errors -->
+            <div
+                class="form-errors"
+                id="registration-errors"
+                role="alert"
+                hidden
+            ></div>
 
             <!-- Submit Button -->
             <div class="create-account-container">
@@ -123,7 +176,9 @@
         </div>
 
     </main>
-    <script src="js/js-page/register.js"></script>
+
+    <script type="module" src="js/js-page/register.js"></script>
+
 </body>
 
 </html>

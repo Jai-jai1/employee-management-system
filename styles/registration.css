@@ -23,7 +23,6 @@ body {
     padding: 20px;
 
     font-family: var(--font-primary);
-
     background-color: var(--color-background);
     color: var(--color-text-primary);
 }
@@ -40,7 +39,6 @@ body {
     padding: clamp(24px, 5vw, 50px);
 
     background-color: var(--color-surface);
-
     border-radius: 12px;
 
     box-shadow: 1px 10px 10px rgba(0, 0, 0, 0.15);
@@ -57,7 +55,6 @@ body {
     align-items: center;
 
     gap: 8px;
-
     margin-bottom: 35px;
 
     text-align: center;
@@ -66,12 +63,12 @@ body {
 .registration-form-header h1 {
     font-size: clamp(24px, 4vw, 32px);
     font-weight: 700;
+    line-height: 1.2;
 }
 
 .registration-form-header p {
     font-size: 14px;
     line-height: 1.5;
-
     color: var(--color-text-secondary);
 }
 
@@ -85,7 +82,6 @@ body {
     flex-direction: column;
 
     gap: 25px;
-
     width: 100%;
 }
 
@@ -120,13 +116,11 @@ body {
     flex-wrap: wrap;
 
     gap: 12px;
-
     width: 100%;
 }
 
-.name-input-container input {
+.name-input-container .input-group {
     flex: 1 1 200px;
-
     min-width: 0;
 }
 
@@ -140,7 +134,23 @@ body {
     flex-direction: column;
 
     gap: 12px;
+    width: 100%;
+}
 
+
+/* ========================================
+   INPUT GROUPS
+======================================== */
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.input-group input {
     width: 100%;
 }
 
@@ -173,25 +183,64 @@ input {
         box-shadow 0.2s ease;
 }
 
-
-/* ========================================
-   INPUT PLACEHOLDERS
-======================================== */
-
 input::placeholder {
     color: var(--color-text-muted);
 }
 
-
-/* ========================================
-   INPUT FOCUS
-======================================== */
-
 input:focus {
     border-color: var(--color-primary);
 
-    box-shadow:
-        0 0 0 3px rgba(37, 99, 235, 0.12);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+
+/* ========================================
+   INPUT ERROR STATES
+======================================== */
+
+.input-group input[aria-invalid="true"] {
+    border-color: var(--color-danger);
+}
+
+.input-group input[aria-invalid="true"]:focus {
+    border-color: var(--color-danger);
+
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.input-error {
+    margin-top: 6px;
+
+    font-size: 12px;
+    line-height: 1.4;
+
+    color: var(--color-danger);
+}
+
+.input-error:empty {
+    display: none;
+}
+
+
+/* ========================================
+   FORM-LEVEL ERRORS
+======================================== */
+
+.form-errors {
+    padding: 12px 16px;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    color: var(--color-danger);
+    background-color: rgba(220, 38, 38, 0.06);
+
+    border: 1px solid rgba(220, 38, 38, 0.2);
+    border-radius: var(--radius-md);
+}
+
+.form-errors[hidden] {
+    display: none;
 }
 
 
@@ -205,13 +254,11 @@ input:focus {
     align-items: center;
 
     width: 100%;
-
     margin-top: 10px;
 }
 
 .create-account-button {
     width: 100%;
-
     padding: 16px;
 
     font: inherit;
@@ -251,13 +298,11 @@ input:focus {
 
 .login-redirect {
     margin-top: 25px;
-
     text-align: center;
 }
 
 .login-redirect p {
     font-size: 13px;
-
     color: var(--color-text-secondary);
 }
 
@@ -265,7 +310,6 @@ input:focus {
     margin-left: 4px;
 
     font-weight: 600;
-
     color: var(--color-primary);
 
     text-decoration: none;
@@ -310,7 +354,6 @@ input:focus {
 
     .registration-form {
         padding: 24px 20px;
-
         border-radius: 10px;
     }
 
@@ -336,7 +379,6 @@ input:focus {
 
     input {
         padding: 14px;
-
         font-size: 14px;
     }
 
@@ -361,7 +403,7 @@ input:focus {
         flex-direction: column;
     }
 
-    .name-input-container input {
+    .name-input-container .input-group {
         flex: none;
         width: 100%;
     }
