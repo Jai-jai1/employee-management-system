@@ -6,6 +6,7 @@ import { employees,addUser,findDuplicate } from "../../data/employees.js";
 const formElement = document.querySelector('.registration-input');
 const formErrors = document.querySelector('.form-errors');
 const inputElements = document.querySelectorAll('input');
+const registrationSuccessDialog = document.querySelector('.modal-overlay')
 
 function isEmptyInput(){
     let isInvalid = false;
@@ -151,6 +152,7 @@ function renderErrorElements(isValid, errorHTML, elements){
 }
 
 
+
 formElement.addEventListener('submit',(event)=>{
     event.preventDefault();
     if (isEmptyInput()) return;
@@ -178,8 +180,18 @@ formElement.addEventListener('submit',(event)=>{
         assignmentStatus: 'unassigned',
     }
 
+
     addUser(pendingUser);
 
+    registrationSuccessDialog.hidden = false;
+
+})
+
+registrationSuccessDialog.addEventListener('click',(event)=>{
+    if(event.target.matches('.success-modal-button')){
+        registrationSuccessDialog.hidden = true;
+        window.location.href = "./login.html";
+    }
 })
 
 
@@ -190,6 +202,5 @@ document.addEventListener('input',(event)=>{
         element.textContent = '';
         event.target.removeAttribute('aria-invalid');
     }
-
 
 })

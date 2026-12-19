@@ -175,6 +175,54 @@
             </p>
         </div>
 
+
+        <div class="modal-overlay" id="registration-success-modal" hidden>
+            <div
+                class="success-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="success-modal-title"
+                aria-describedby="success-modal-description">
+                <div class="success-modal-icon">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="28"
+                        height="28"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5"></path>
+                    </svg>
+                </div>
+
+                <h2 class="success-modal-title" id="success-modal-title">
+                    Account Created Successfully!
+                </h2>
+
+                <p class="success-modal-description" id="success-modal-description">
+                    Your account has been created and is now awaiting
+                    administrator approval. Once approved, you'll be
+                    able to access PeopleOS.
+                </p>
+
+                <div class="success-modal-status">
+                    <span class="status-indicator"></span>
+                    <span>Pending Approval</span>
+                </div>
+
+                <button
+                    type="button"
+                    class="success-modal-button"
+                    id="back-to-login">
+                    Back to Login
+                </button>
+            </div>
+        </div>
+
     </main>
 
     <script type="module" src="js/js-page/register.js"></script>

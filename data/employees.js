@@ -1,4 +1,6 @@
-export const employees = [];
+import { saveEmployeesData } from "../js/core/storage.js";
+
+export const employees = JSON.parse(localStorage.getItem('employee-data')) || [];
 
 
 
@@ -69,5 +71,6 @@ export function findDuplicate(list, text, property){
 export function addUser(pendingUser){
     
     employees.push(pendingUser);
+    saveEmployeesData();
     console.log(`added user: ${pendingUser.firstName}`)
 }

@@ -11,7 +11,14 @@ signUpButton.addEventListener("click", () => {
 
 loginButton.addEventListener('click',()=>{
 
-    // const account = pendingUsers.
+    const account = employees.find((user)=>{
+        return user.email === inputEmail.value && user.password === inputPassword.value;
+    })
 
+    if (!account){
+        console.log("that account does not exist | try creating a new one");
+        return;
+    }
 
+    console.log('logged in')
 })
