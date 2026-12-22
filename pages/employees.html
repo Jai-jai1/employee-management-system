@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employees</title>
+    <link rel="stylesheet" href="../styles/styles-page/employees.css">
+</head>
+<body>
+        <div class="employees-page">
+        <header class="employees-header">
+            <div class="employees-heading">
+                <div class="employees-breadcrumb">
+                    <span>Workspace</span><span class="employees-breadcrumb-divider">/</span><span class="employees-breadcrumb-current">Employees</span>
+                </div>
+                <h1>Employees</h1>
+                <p>Manage your organization's workforce and employee records.</p>
+            </div>
+            <div class="employees-header-actions">
+                <button class="employees-primary-btn" id="add-employee-btn" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    Add Employee
+                </button>
+            </div>
+        </header>
+
+        <section class="employees-section" aria-label="Employee overview">
+            <div class="employees-section-heading">
+                <div><h2>Workforce Overview</h2><p>Key metrics across your employee directory.</p></div>
+                <span class="employees-section-label">OVERVIEW</span>
+            </div>
+            <div class="employees-stats">
+                <article class="employee-stat-card">
+                    <div class="employee-stat-card-header"><span class="employee-stat-label">Total Employees</span><span class="employee-stat-icon employee-stat-icon-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span></div>
+                    <div class="employee-stat-value" id="employees-total">0</div><div class="employee-stat-description">Registered workforce</div>
+                </article>
+                <article class="employee-stat-card">
+                    <div class="employee-stat-card-header"><span class="employee-stat-label">Active Employees</span><span class="employee-stat-icon employee-stat-icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span></div>
+                    <div class="employee-stat-value" id="employees-active">0</div><div class="employee-stat-description">Currently active</div>
+                </article>
+                <article class="employee-stat-card">
+                    <div class="employee-stat-card-header"><span class="employee-stat-label">Departments</span><span class="employee-stat-icon employee-stat-icon-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span></div>
+                    <div class="employee-stat-value" id="employees-departments">0</div><div class="employee-stat-description">Departments represented</div>
+                </article>
+                <article class="employee-stat-card">
+                    <div class="employee-stat-card-header"><span class="employee-stat-label">Unassigned Employees</span><span class="employee-stat-icon employee-stat-icon-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+                    <div class="employee-stat-value" id="employees-unassigned">0</div><div class="employee-stat-description">Awaiting assignment</div>
+                </article>
+            </div>
+        </section>
+
+        <section class="employees-directory">
+            <div class="employees-directory-header">
+                <div class="employees-panel-heading"><h2>Employee Directory</h2><p>View, search, and manage employee information.</p></div>
+                <span class="employees-count" id="employees-directory-count">0 employees</span>
+            </div>
+            <div class="employees-toolbar">
+                <label class="employees-search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                    <input type="search" id="employees-search" placeholder="Search by name, email, or ID..." aria-label="Search employees">
+                </label>
+                <div class="employees-filters">
+                    <select id="employees-department-filter" aria-label="Filter by department"><option value="all">All Departments</option></select>
+                    <select id="employees-status-filter" aria-label="Filter by employment status"><option value="all">All Statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select>
+                </div>
+            </div>
+            <div class="employees-table-wrapper">
+                <table class="employees-table">
+                    <thead><tr><th>Employee</th><th>Employee ID</th><th>Department</th><th>Job Title</th><th>Status</th><th class="employees-actions-column">Actions</th></tr></thead>
+                    <tbody id="employees-table-body"></tbody>
+                </table>
+                <div class="employees-empty-state" id="employees-empty-state">
+                    <span class="employees-empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                    <h3>No employees found</h3><p>Employee records will appear here once they are added to the system.</p>
+                </div>
+            </div>
+            <div class="employees-table-footer"><p id="employees-results-info">Showing 0 employees</p><div class="employees-pagination"><button id="employees-prev-page" type="button" disabled>Previous</button><span id="employees-current-page">Page 1</span><button id="employees-next-page" type="button" disabled>Next</button></div></div>
+        </section>
+
+        <footer class="employees-footer"><span>PeopleOS <span class="employees-footer-divider">·</span> Workforce Management Platform</span><span>Employee Management</span></footer>
+
+        <div class="employee-modal-overlay" id="employee-details-modal" hidden>
+            <section class="employee-modal" role="dialog" aria-modal="true" aria-labelledby="employee-modal-title">
+                <div class="employee-modal-header"><div><h2 id="employee-modal-title">Employee Details</h2><p>View and manage employee information.</p></div><button class="employee-modal-close" id="employee-modal-close" type="button" aria-label="Close dialog">&times;</button></div>
+                <div class="employee-modal-body" id="employee-modal-body"></div>
+                <div class="employee-modal-footer"><button class="employees-secondary-btn" id="employee-modal-cancel" type="button">Close</button><button class="employees-primary-btn" id="employee-modal-edit" type="button">Edit Employee</button></div>
+            </section>
+        </div>
+    </div>
+    <link rel="stylesheet" href="./styles/pages/employees.css">
+
+</body>
+</html>

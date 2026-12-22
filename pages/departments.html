@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments</title>
+</head>
+<body>
+        <div class="departments-page">
+        <header class="departments-header">
+            <div class="departments-heading">
+                <div class="departments-breadcrumb"><span>Workspace</span><span class="breadcrumb-divider">/</span><span class="breadcrumb-current">Departments</span></div>
+                <h1>Departments</h1>
+                <p>Organize your workforce and manage department assignments.</p>
+            </div>
+            <div class="departments-header-actions">
+                <button class="departments-primary-btn" id="add-department-btn" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    Add Department
+                </button>
+            </div>
+        </header>
+
+        <section class="departments-section" aria-label="Department overview">
+            <div class="departments-section-heading">
+                <div><h2>Department Overview</h2><p>Key organizational metrics at a glance.</p></div>
+                <span class="departments-section-label">OVERVIEW</span>
+            </div>
+            <div class="departments-stats-grid">
+                <article class="department-stat-card">
+                    <div class="department-stat-header"><span class="department-stat-label">Total Departments</span><div class="department-stat-icon stat-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div></div>
+                    <div class="department-stat-value" id="departments-total">0</div><div class="department-stat-footer">Departments in your organization</div>
+                </article>
+                <article class="department-stat-card">
+                    <div class="department-stat-header"><span class="department-stat-label">Assigned Employees</span><div class="department-stat-icon stat-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 11 2 2 4-4"/></svg></div></div>
+                    <div class="department-stat-value" id="departments-assigned">0</div><div class="department-stat-footer">Employees with departments</div>
+                </article>
+                <article class="department-stat-card">
+                    <div class="department-stat-header"><span class="department-stat-label">Unassigned Employees</span><div class="department-stat-icon stat-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div></div>
+                    <div class="department-stat-value" id="departments-unassigned">0</div><div class="department-stat-footer">Awaiting department assignment</div>
+                </article>
+                <article class="department-stat-card">
+                    <div class="department-stat-header"><span class="department-stat-label">Department Managers</span><div class="department-stat-icon stat-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/><path d="m17 4 2 2 3-3"/></svg></div></div>
+                    <div class="department-stat-value" id="departments-managers">0</div><div class="department-stat-footer">Assigned department leaders</div>
+                </article>
+            </div>
+        </section>
+
+        <section class="departments-directory">
+            <div class="departments-panel-header">
+                <div class="departments-panel-heading"><h2>Department Directory</h2><p>Manage departments, managers, and workforce distribution.</p></div>
+                <span class="departments-count" id="departments-directory-count">0 departments</span>
+            </div>
+            <div class="departments-toolbar">
+                <label class="departments-search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                    <input type="search" id="departments-search" placeholder="Search departments..." aria-label="Search departments">
+                </label>
+                <div class="departments-filters"><select id="departments-sort" aria-label="Sort departments"><option value="name-asc">Name: A to Z</option><option value="name-desc">Name: Z to A</option><option value="employees-desc">Most Employees</option><option value="employees-asc">Fewest Employees</option></select></div>
+            </div>
+            <div class="departments-grid" id="departments-grid" aria-live="polite"><!-- Department cards inserted by JavaScript. --></div>
+            <div class="departments-empty-state" id="departments-empty-state">
+                <div class="departments-empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+                <h3>No departments yet</h3><p>Create your first department to start organizing your workforce.</p>
+            </div>
+        </section>
+
+        <div class="department-modal-overlay" id="department-modal" hidden>
+            <section class="department-modal" role="dialog" aria-modal="true" aria-labelledby="department-modal-title">
+                <div class="department-modal-header"><div><h2 id="department-modal-title">Add Department</h2><p>Create or update a department in your organization.</p></div><button class="department-modal-close" id="department-modal-close" type="button" aria-label="Close dialog">&times;</button></div>
+                <form id="department-form">
+                    <div class="department-modal-body">
+                        <div class="department-form-group"><label for="department-name">Department Name <span>*</span></label><input type="text" id="department-name" name="departmentName" placeholder="e.g. Human Resources" maxlength="100" required></div>
+                        <div class="department-form-group"><label for="department-code">Department Code <span>*</span></label><input type="text" id="department-code" name="departmentCode" placeholder="e.g. HR" maxlength="12" required><small>A short identifier for the department.</small></div>
+                        <div class="department-form-group"><label for="department-description">Description</label><textarea id="department-description" name="departmentDescription" rows="4" placeholder="Describe this department's responsibilities..."></textarea></div>
+                        <div class="department-form-group"><label for="department-manager">Department Manager</label><select id="department-manager" name="departmentManager"><option value="">No manager assigned</option></select><small>You can assign a manager later.</small></div>
+                    </div>
+                    <div class="department-modal-footer"><button class="departments-secondary-btn" id="department-modal-cancel" type="button">Cancel</button><button class="departments-primary-btn" id="department-form-submit" type="submit">Save Department</button></div>
+                </form>
+            </section>
+        </div>
+
+        <footer class="departments-footer"><span>PeopleOS <span class="footer-divider">·</span> Workforce Management Platform</span><span>Department Management</span></footer>
+    </div>
+    <link rel="stylesheet" href="./styles/styles-page/departments.css">
+
+</body>
+</html>
