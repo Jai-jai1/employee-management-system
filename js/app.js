@@ -1,5 +1,5 @@
 import { loadPage } from "./router.js";
-import { addSidebarEvent } from "./components/sidebar.js";
+import { addSidebarEvent, applySidebarPermissions } from "./components/sidebar.js";
 
 async function loadSidebar() {
     try {
@@ -12,12 +12,14 @@ async function loadSidebar() {
         const html = await response.text();
 
         document.querySelector("#app-sidebar").innerHTML = html;
+        
 
     } catch (error) {
         console.error("Error loading sidebar:", error);
     }
 }
 
-loadSidebar();
+await loadSidebar();
 addSidebarEvent();
-loadPage('dashboard');
+applySidebarPermissions('superadmin')
+// loadPage('dashboard');

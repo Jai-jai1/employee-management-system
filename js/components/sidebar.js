@@ -23,3 +23,25 @@ export function addSidebarEvent(){
         loadPage(page)
     })
 }
+
+//superadmin, admin, employee
+
+export function applySidebarPermissions(userRole) {
+
+    const link = document.querySelectorAll('.sidebar-link')
+
+    link.forEach((button)=>{
+
+        const roles = button.dataset.roles
+
+        if (!roles) return;
+
+        const availableRoles = roles.split(" ")
+        console.log(availableRoles)
+        if (!availableRoles.includes(userRole)){
+            button.hidden = true;
+        }
+    })
+
+}
+

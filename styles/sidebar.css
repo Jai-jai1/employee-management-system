@@ -313,6 +313,10 @@
     color: var(--color-text-muted);
 }
 
+.sidebar-link[hidden] {
+    display: none !important;
+}
+
 
 /* ========================================
    RESPONSIVE SIDEBAR
