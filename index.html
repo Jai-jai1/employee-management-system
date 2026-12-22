@@ -1,21 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-     <div class="app-layout">
-        <aside class="sidebar">
-            <!-- Permanent navigation -->
-        </aside>
 
-        <main id="main-content">
-            <!-- Dynamically loaded pages -->
-        </main>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>PeopleOS | Dashboard</title>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="./styles/variables.css">
+    <link rel="stylesheet" href="./styles/global.css">
+
+    <!-- Application Layout -->
+    <link rel="stylesheet" href="./styles/layout.css">
+
+    <!-- Components -->
+    <link rel="stylesheet" href="./styles/sidebar.css">
+
+    
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- Persistent Sidebar -->
+        <aside
+            class="app-sidebar"
+            id="app-sidebar"
+            aria-label="Application sidebar"
+        ></aside>
+
+        <!-- Dynamic Page Content -->
+        <main
+            class="app-main"
+            id="main-content"
+        ></main>
+
     </div>
 
-    <script type="module" src="./js/app.js"></script>
+    <script
+        type="module"
+        src="./js/app.js"
+    ></script>
+
 </body>
+
 </html>

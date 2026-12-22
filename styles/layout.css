@@ -1,0 +1,38 @@
+/* ========================================
+   APPLICATION SHELL
+======================================== */
+
+.app-shell {
+    min-height: 100dvh;
+}
+
+/* Main Content */
+
+.app-main {
+    min-height: 100dvh;
+
+    margin-left: var(--sidebar-width);
+
+    padding: 32px;
+
+    background: var(--color-background);
+}
+
+/* Responsive Layout */
+
+@media (max-width: 900px) {
+
+    .app-main {
+        margin-left: var(--sidebar-collapsed-width);
+        padding: 24px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .app-main {
+        padding: 16px;
+    }
+
+}

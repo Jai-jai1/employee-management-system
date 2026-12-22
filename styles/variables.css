@@ -41,4 +41,9 @@
 
     /* Layout */
     --sidebar-width: 260px;
+    --sidebar-collapsed-width: 76px;
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-normal: 250ms ease;
 }
