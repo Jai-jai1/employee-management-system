@@ -1,6 +1,6 @@
 import { loadPage } from "../router.js";
 
-export function addSidebarEvent(){
+export function addSidebarEvent(role){
 
     const sideBarSection = document.querySelector('#app-sidebar');
 
@@ -20,7 +20,7 @@ export function addSidebarEvent(){
 
         link.classList.add('active')
 
-        loadPage(page)
+        loadPage(page, role)
     })
 }
 
@@ -37,7 +37,6 @@ export function applySidebarPermissions(userRole) {
         if (!roles) return;
 
         const availableRoles = roles.split(" ")
-        console.log(availableRoles)
         if (!availableRoles.includes(userRole)){
             button.hidden = true;
         }

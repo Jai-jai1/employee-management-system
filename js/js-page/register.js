@@ -176,7 +176,8 @@ formElement.addEventListener('submit',(event)=>{
         lastName: properCasing(formData.get('lastName')),
         email: formData.get("email").toLowerCase(),
         password: formData.get("password"),
-        employmentStatus: 'Pending',
+        employmentStatus: 'pending',
+        role: 'employee',
         assignmentStatus: 'unassigned',
     }
 

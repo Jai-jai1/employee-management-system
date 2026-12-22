@@ -1,0 +1,273 @@
+/* ========================================
+   PENDING APPROVAL PAGE
+======================================== */
+
+.pending-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100dvh;
+
+    padding: 32px 20px;
+}
+
+/* ========================================
+   PENDING CARD
+======================================== */
+
+.pending-card {
+    width: 100%;
+    max-width: 460px;
+
+    padding: 36px;
+
+    background: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.05);
+
+    text-align: center;
+}
+
+/* ========================================
+   BRAND
+======================================== */
+
+.pending-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-bottom: 40px;
+
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.pending-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    background: var(--color-primary);
+    color: #ffffff;
+
+    border-radius: var(--radius-md);
+
+    font-size: 19px;
+}
+
+/* ========================================
+   STATUS ICON
+======================================== */
+
+.pending-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 68px;
+    height: 68px;
+
+    margin: 0 auto 24px;
+
+    background: #fef3c7;
+    color: #d97706;
+
+    border-radius: 50%;
+}
+
+.pending-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+/* ========================================
+   CONTENT
+======================================== */
+
+.pending-content {
+    margin-bottom: 22px;
+}
+
+.pending-eyebrow {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--color-text-muted);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.pending-content h1 {
+    margin-bottom: 12px;
+
+    font-size: 23px;
+    font-weight: 650;
+    letter-spacing: -0.7px;
+}
+
+.pending-description {
+    margin: 0;
+
+    color: var(--color-text-secondary);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* ========================================
+   STATUS BADGE
+======================================== */
+
+.pending-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 9px 15px;
+
+    margin-bottom: 28px;
+
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+
+    border-radius: 100px;
+
+    color: #92400e;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    background: #f59e0b;
+
+    border-radius: 50%;
+}
+
+/* ========================================
+   INFORMATION BOX
+======================================== */
+
+.pending-information {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 16px;
+
+    margin-bottom: 26px;
+
+    background: var(--color-background);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    text-align: left;
+}
+
+.information-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+
+    color: var(--color-primary);
+}
+
+.information-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.pending-information h3 {
+    margin: 0 0 5px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pending-information p {
+    margin: 0;
+
+    color: var(--color-text-secondary);
+
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* ========================================
+   LOGOUT BUTTON
+======================================== */
+
+.pending-logout-button {
+    width: 100%;
+
+    padding: 12px 20px;
+
+    background: var(--color-primary);
+    color: #ffffff;
+
+    border: none;
+    border-radius: var(--radius-md);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: background var(--transition-fast);
+}
+
+.pending-logout-button:hover {
+    background: var(--color-primary-hover);
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.pending-footer {
+    margin: 18px 0 0;
+
+    color: var(--color-text-muted);
+
+    font-size: 11px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 480px) {
+
+    .pending-card {
+        padding: 28px 22px;
+    }
+
+    .pending-content h1 {
+        font-size: 21px;
+    }
+
+}

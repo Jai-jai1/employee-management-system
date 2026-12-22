@@ -208,13 +208,10 @@
 ======================================== */
 
 .sidebar-link.active {
-    background: #eff6ff;
-
+    background: var(--color-active-background);
     color: var(--color-primary);
-
     font-weight: 600;
 }
-
 
 /* ========================================
    SIDEBAR FOOTER

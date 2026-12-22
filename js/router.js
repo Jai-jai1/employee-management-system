@@ -1,5 +1,11 @@
-export async function loadPage(page) {
+
+
+
+export async function loadPage(page, role) {
     try {
+        if (page === "dashboard") {
+            page = `dashboards/dashboard-${role}`;
+        }
         const response = await fetch(`./pages/${page}.html`);
 
         if (!response.ok) {

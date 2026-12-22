@@ -1,6 +1,31 @@
 import { loadPage } from "./router.js";
 import { addSidebarEvent, applySidebarPermissions } from "./components/sidebar.js";
 
+
+
+async function initializeApp(){
+
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+    if (!currentUser) {
+        window.location.href = "./login.html";
+        return;
+    }
+
+    if (currentUser.employmentStatus !== "approved") {
+        window.location.href = "./pending-approval.html";
+        return;
+    }
+
+
+    await loadSidebar();
+    addSidebarEvent(currentUser.role);
+    applySidebarPermissions(currentUser.role)
+
+    await loadPage('dashboard',currentUser.role);
+
+}
+
 async function loadSidebar() {
     try {
         const response = await fetch("./pages/sidebar.html");
@@ -19,7 +44,5 @@ async function loadSidebar() {
     }
 }
 
-await loadSidebar();
-addSidebarEvent();
-applySidebarPermissions('superadmin')
-// loadPage('dashboard');
+initializeApp();
+document.documentElement.dataset.theme = "dark";

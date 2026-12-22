@@ -1,6 +1,14 @@
 import { saveEmployeesData } from "../js/core/storage.js";
 
-export const employees = JSON.parse(localStorage.getItem('employee-data')) || [];
+export const employees = JSON.parse(localStorage.getItem('employee-data')) || [
+    {
+        firstName: 'jairus',
+        lastName: 'bernadez',
+        email: 'admin@.',
+        password: '123',
+        employmentStatus: 'approved',
+        role: 'superadmin',
+        assignmentStatus: 'unassigned',}];
 
 
 

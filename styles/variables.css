@@ -47,3 +47,27 @@
     --transition-fast: 150ms ease;
     --transition-normal: 250ms ease;
 }
+:root[data-theme="dark"] {
+    /* Background */
+    --color-background: #0c0d10;
+    --color-surface: #15171b;
+    --color-surface-hover: #202329;
+
+    /* Text */
+    --color-text-primary: #f3f4f6;
+    --color-text-secondary: #a1a1aa;
+    --color-text-muted: #71717a;
+
+    /* Brand */
+    --color-primary: #60a5fa;
+    --color-primary-hover: #3b82f6;
+
+    /* Status */
+    --color-success: #4ade80;
+    --color-warning: #fbbf24;
+    --color-danger: #f87171;
+
+    /* Borders */
+    --color-border: #2a2d34;
+    --color-active-background: #1e293b;
+}

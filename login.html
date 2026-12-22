@@ -21,7 +21,7 @@
              <label class="email-label">
                 Email
                 <div class="input-email-wrapper">
-                    <input type="email" class="input-email" placeholder="exampleEmail@gmail.com">
+                    <input type="email" class="input-email" aria-invalid="false" placeholder="exampleEmail@gmail.com">
                     <span>✉</span>
                 </div>
                 
@@ -30,11 +30,22 @@
             <label class="password-label">
                 Password
                 <div class="input-password-wrapper">
-                    <input type="password" class="input-password" >
+                    <input type="password" class="input-password" aria-invalid="false" >
                     <span>⚙</span>
                 </div>
                 
             </label>
+        </div>
+
+        <div
+            class="login-error"
+            id="login-error"
+            role="alert"
+            aria-live="polite"
+            hidden
+        >
+            <span class="error-icon">!</span>
+            <p>Invalid email or password. Please check your credentials and try again.</p>
         </div>
         
         <div class="login-form-buttons">
